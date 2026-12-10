@@ -2,12 +2,15 @@ package br.com.jaque.main;
 
 import java.util.ArrayList;
 import br.com.jaque.domain.Faixa;
+import br.com.jaque.domain.Pessoa;
+
 import java.util.List;
 
 import br.com.jaque.domain.Disco;
 import br.com.jaque.main.util.Maths; 
 import br.com.jaque.main.util.Strings;
 import br.com.jaque.main.util.TorF; 
+import br.com.jaque.domain.Artista;
 
 public class Hello1 {
 
@@ -42,27 +45,48 @@ public class Hello1 {
 		System.out.println(palavra);
 		
 		Disco um = new Disco();
+		um.setCodigo(1);
 		System.out.println(um.getArtista());
 		System.out.println(um.getTitulo());
-		um.setArtista("Boards of Canada");
-		um.setTitulo("Tomorrow's Harvest");
+		
+		Artista soad = new  Artista(1, "System of a down");
+		List<Faixa> nomeFaixas = new ArrayList<>(); 
+		
+		um.setArtista(soad);
+		
+		um.setTitulo("Mesmerize");
 	
 		
-		um.adicionaFaixa(new Faixa("Gemini", 652));
-		um.adicionaFaixa(new Faixa("Reach for the Dead", 564));
-		um.adicionaFaixa(new Faixa("White Cyclosa", 8475));
-		um.adicionaFaixa(new Faixa("Jacquard Causeway", 4854));
-		um.adicionaFaixa(new Faixa("Telepath", 784));
+		
+		um.adicionaFaixa(new Faixa("Soldier side", 652));
+		um.adicionaFaixa(new Faixa("B.Y.O.B.", 564));
+		um.adicionaFaixa(new Faixa("Revenga", 8475));
+		um.adicionaFaixa(new Faixa("Cigaro", 4854));
+		um.adicionaFaixa(new Faixa("Radio/Video", 784));
+		um.adicionaFaixa(new Faixa("This cocaine makes me feel like I'm on this song ", 884));
+		um.adicionaFaixa(new Faixa("Violent pornography ", 783));
+		um.adicionaFaixa(new Faixa("Question! ", 5555));
+		um.adicionaFaixa(new Faixa("Sad status ", 724));
+		um.adicionaFaixa(new Faixa("Ols school Hollywood ", 284));
+		um.adicionaFaixa(new Faixa("Lost in Hollywood ", 2001));
+		
 		
 		System.out.println(um);
 		
 		um.removeFaixa(0);
-		um.removeFaixa("Telepath");
+		um.removeFaixa("Revenga");
 		System.out.println(um);
 		
 		String nomeDisco = "Inferno";
-		String nomeArtista = "Boards of Canada";
-		List<Faixa> nomeFaixas = new ArrayList<>(); 
+		
+		List<Pessoa> integrantes = new ArrayList<>();
+		integrantes.add(new Pessoa(1, "Serj Tankian"));
+		integrantes.add(new Pessoa(2, "Daron Malakian"));
+		integrantes.add(new Pessoa(3, "Shavo Odadjian"));
+		integrantes.add(new Pessoa(4, "John Dolmayan"));
+		soad.setPessoas(integrantes);
+		
+		
 		
 		nomeFaixas.add(new Faixa("Introit", 5487));
 		nomeFaixas.add(new Faixa("Prophecy At 1420 MHz", 554));
@@ -70,10 +94,11 @@ public class Hello1 {
 		nomeFaixas.add(new Faixa("Age Of Capricorn", 666));
 		nomeFaixas.add(new Faixa("Father And Son", 777));
 		
-		Disco dois = new Disco(nomeArtista, nomeDisco, nomeFaixas);
+		Disco dois = new Disco(soad, nomeDisco, nomeFaixas);
+		dois.setCodigo(2);
 		System.out.println(dois);
 		
-		um.setArtista(nomeArtista);
+		um.setArtista(soad);
 		um.setTitulo(nomeDisco);
 		um.setFaixas(nomeFaixas);
 		System.out.println(um);
@@ -87,9 +112,7 @@ public class Hello1 {
 		System.out.println(" Disco 1 é o mesmo que o disco 2: " + mesmo);
 		System.out.println(" Disco 1 é o mesmo que disco 3:" + umEtres );
 		
-		//Pessoa p = new Pessoa(001, "Jack White", List<Guitarra, vocal, composicao">,"The White Stripes" )
-				//ERRADO NÃO É ASSIM QUE SE DECLARA LISTA
-				//List<String> listaBandas = new ArrayList<>();
+	
 		
 		
 		

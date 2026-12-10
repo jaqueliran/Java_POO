@@ -9,23 +9,27 @@ import java.util.Objects;
 
 public class Disco { // construtor
 
-	private Pessoa artista;
+	private long codigo;
+	private Artista artista;
 	private String titulo;
 	private List< Faixa > faixas;
 	private Pessoa produtor;
+	
 		
 		
 
 	
 	public Disco() {
-		this.artista = new Pessoa();
+		this.codigo = -1;
+		this.artista = new Artista();
 		this.titulo = "";
 		this.faixas = new ArrayList<>(); 
 		this.produtor = new Pessoa();
+		
 	}
 	
 	
-	public Disco( Pessoa artista, String titulo) {
+	public Disco( Artista artista, String titulo) {
 		this.artista = artista;
 		this.titulo = titulo;
 		this.faixas = new ArrayList< >(); 
@@ -33,21 +37,29 @@ public class Disco { // construtor
 		}
 	
 	
-	public Disco (Pessoa artista, String titulo, List< Faixa > faixas) {
+	public Disco (Artista artista, String titulo, List< Faixa > faixas) {
 		this.artista = artista;
 		this.titulo = titulo;
 		this.faixas = faixas;
 		this.produtor = new Pessoa();
 	}
 	
-	public Disco (Pessoa artista, String titulo, List< Faixa > faixas, Pessoa produtor ) {
+	public Disco (Artista artista, String titulo, List< Faixa > faixas, Pessoa produtor ) {
 		this.artista = artista;
 		this.titulo = titulo;
 		this.faixas = faixas;
 		this.produtor = produtor;
 	}
 	
-	public Pessoa getArtista() {
+	public long getCodigo() {
+		return codigo;
+	}
+	
+	public void setCodigo(long codigo) {
+		this.codigo = codigo;
+	}
+	
+	public Artista getArtista() {
 		return artista; 
 	}
 	
@@ -56,7 +68,7 @@ public class Disco { // construtor
 	}
 	
 	
-	public void setArtista( Pessoa artistaNovo ) {
+	public void setArtista( Artista artistaNovo ) {
 		this.artista = artistaNovo;
 	}
 	
@@ -104,9 +116,12 @@ public class Disco { // construtor
 	}
 
 
+
+
 	@Override
 	public String toString() {
-		return "Disco [artista=" + artista + ", titulo=" + titulo + ", faixas=" + faixas + "]";
+		return "Disco [codigo=" + codigo + ", artista=" + artista + ", titulo=" + titulo + ", faixas=" + faixas
+				+ ", produtor=" + produtor + "]";
 	}
 
 

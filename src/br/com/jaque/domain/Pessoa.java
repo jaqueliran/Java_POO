@@ -91,9 +91,16 @@ public class Pessoa {
 		return (this.codigo == fulano.getCodigo() ) ? true :false;		//ternario - outra forma de escrever if else
 		
 	}
+
+
+	@Override
+	public String toString() {
+		return "Pessoa [codigo=" + codigo + ", nome=" + nome + ", pseudonimos=" + pseudonimos + ", nacionalidade="
+				+ nacionalidade + "]";
+	}
 	
-	//lição de casa - Classe Artista — uma pessoa ou banda, com uma lista de pessoas que pode estar vazia, e ligar isso no Disco
-	//colocar num repositorio (sem os arquivos da IDE .gitignore)
+	
+	
 	
 	
 	
@@ -104,23 +111,6 @@ public class Pessoa {
 	
 }
 
-/*
- * PESSOA — Jack White
- *
- * nome:          John Anthony Gillis (nome de batismo) — "Jack White" (nome artistico)
- * nacionalidade: norte-americano — Detroit, Michigan, EUA — 09/07/1975
- * pseudonimos:   ["Jack White", "Jack White III"]
- *              
- *
- * funcao por banda:
- *   The White Stripes    -> vocal, guitarra e composicao
- *   The Raconteurs       -> vocal, guitarra e composicao (divide o vocal com Brendan Benson)
- *   The Dead Weather     -> bateria e vocal
- *   Carreira solo        -> vocal, guitarra e composicao
- *   Third Man Records    -> fundador, produtor e dono do selo
- */
-
-	
 
 	
 
